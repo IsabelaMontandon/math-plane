@@ -3,12 +3,16 @@ extends Control
 @onready var play_button = $PlayButton
 @onready var hangar_button = $HangarButton
 @onready var settings_button = $SettingsButton
+@onready var settings_overlay: Control = $SettingsOverlay
 
 
 func _ready() -> void:
 	prepare_button(play_button)
 	prepare_button(hangar_button)
 	prepare_button(settings_button)
+	hangar_button.pressed.connect(AudioManager.play_button_click)
+	settings_button.pressed.connect(_on_settings_button_pressed)
+	AudioManager.start_menu_music()
 
 
 func prepare_button(button: TextureButton) -> void:
@@ -47,4 +51,9 @@ func _on_button_exit(button: TextureButton) -> void:
 
 
 func _on_play_button_pressed() -> void:
+	AudioManager.play_button_click()
 	get_tree().change_scene_to_file("res://scenes/ui/map_menu.tscn")
+
+
+func _on_settings_button_pressed() -> void:
+	settings_overlay.call("open_settings")

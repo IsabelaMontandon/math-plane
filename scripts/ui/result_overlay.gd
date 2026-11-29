@@ -17,6 +17,9 @@ const STAR_EMPTY: Texture2D = preload("res://assets/images/ui/star_empty.png")
 @onready var map_button: TextureButton = $ResultPanel/CenterContainer/VBoxContainer/ButtonsContainer/MapButton
 
 
+var victory_sequence: Tween
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	visible = false
@@ -24,7 +27,7 @@ func _ready() -> void:
 	map_button.focus_mode = Control.FOCUS_NONE
 
 
-func show_result(reason: String, stars: int, elapsed_time: float, lives: int, time_limit: float = 180.0) -> void:
+func show_result(reason: String, elapsed_time: float, lives: int, time_limit: float = 180.0) -> void:
 	if reason == "victory":
 		title_label.text = "Vitória"
 		message_label.text = ""
@@ -43,21 +46,54 @@ func show_result(reason: String, stars: int, elapsed_time: float, lives: int, ti
 
 	var star_nodes: Array[TextureRect] = [star1, star2, star3]
 	for i in range(3):
-		star_nodes[i].texture = STAR_FULL if i < stars else STAR_EMPTY
+		star_nodes[i].texture = STAR_EMPTY
+		star_nodes[i].scale = Vector2.ONE
+		star_nodes[i].modulate.a = 1.0
 
 	visible = true
 
 
+func play_victory_sequence(stars: int) -> void:
+	var star_nodes: Array[TextureRect] = [star1, star2, star3]
+	victory_sequence = create_tween()
+	victory_sequence.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	victory_sequence.tween_interval(AudioManager.play_victory_fanfare())
+	victory_sequence.tween_callback(AudioManager.play_star_reward.bind(stars))
+	for i in range(clampi(stars, 0, 3)):
+		if i > 0:
+			victory_sequence.tween_interval(0.42)
+		victory_sequence.tween_callback(_reveal_star.bind(star_nodes[i]))
+
+
+func _reveal_star(star: TextureRect) -> void:
+	star.texture = STAR_FULL
+	star.pivot_offset = star.size / 2.0
+	var tween: Tween = create_tween()
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(star, "scale", Vector2(1.45, 1.45), 0.10)
+	tween.tween_property(star, "scale", Vector2.ONE, 0.12)
+	AudioManager.play_star_glow()
+
+
+func _exit_tree() -> void:
+	if victory_sequence != null:
+		victory_sequence.kill()
+		AudioManager.stop_victory_audio()
+
+
 func format_time(seconds_value: float) -> String:
 	var total_seconds: int = maxi(0, floori(seconds_value))
-	var minutes: int = int(total_seconds / 60)
+	var minutes: int = floori(total_seconds / 60.0)
 	var seconds: int = total_seconds % 60
 	return "%02d:%02d" % [minutes, seconds]
 
 
 func _on_restart_button_pressed() -> void:
+	AudioManager.play_button_click()
 	restart_requested.emit()
 
 
 func _on_map_button_pressed() -> void:
+	AudioManager.play_button_click()
 	map_requested.emit()

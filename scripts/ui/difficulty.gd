@@ -19,6 +19,7 @@ const STAR_EMPTY: Texture2D = preload("res://assets/images/ui/star_empty.png")
 
 func _ready() -> void:
 	apply_season_visuals()
+	AudioManager.start_menu_music()
 	prepare_hover(explorer_play_button)
 	prepare_hover(pilot_play_button)
 	prepare_hover(commander_play_button)
@@ -68,19 +69,27 @@ func _on_button_exit(button: TextureButton) -> void:
 
 
 func _on_back_button_pressed() -> void:
+	AudioManager.play_button_click()
+	AudioManager.stop_season_music()
 	get_tree().change_scene_to_file("res://scenes/ui/map_menu.tscn")
 
 
 func _on_explorer_play_button_pressed() -> void:
+	AudioManager.play_button_click()
+	AudioManager.stop_season_music()
 	GameConfig.set_difficulty("explorer")
 	get_tree().change_scene_to_file("res://scenes/gameplay/explorer.tscn")
 
 
 func _on_pilot_play_button_pressed() -> void:
+	AudioManager.play_button_click()
+	AudioManager.stop_season_music()
 	GameConfig.set_difficulty("pilot")
 	get_tree().change_scene_to_file("res://scenes/gameplay/pilot.tscn")
 
 
 func _on_commander_play_button_pressed() -> void:
+	AudioManager.play_button_click()
+	AudioManager.stop_season_music()
 	GameConfig.set_difficulty("commander")
 	get_tree().change_scene_to_file("res://scenes/gameplay/commander.tscn")

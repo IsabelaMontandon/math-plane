@@ -83,10 +83,12 @@ var plane_vertical_tween: Tween
 var background_width: float = 0.0
 var columns: Array[Node2D] = []
 var column_serial: int = 0
+var end_audio_played: bool = false
 
 
 func _ready() -> void:
 	get_tree().paused = false
+	end_audio_played = false
 	load_season_config()
 	setup_overlay_system()
 
@@ -115,6 +117,12 @@ func _ready() -> void:
 	update_timer_ui()
 	create_initial_columns()
 	call_deferred("animate_goal_intro")
+	AudioManager.start_engine_loop()
+	AudioManager.start_season_music(world_key)
+
+
+func _exit_tree() -> void:
+	AudioManager.stop_engine_loop()
 
 
 func load_season_config() -> void:
@@ -166,6 +174,9 @@ func setup_overlay_system() -> void:
 	gameplay_map_button.pressed.connect(go_to_map)
 	gameplay_restart_button.pressed.connect(restart_game)
 	gameplay_pause_button.pressed.connect(open_pause_menu)
+	gameplay_map_button.pressed.connect(AudioManager.play_button_click)
+	gameplay_restart_button.pressed.connect(AudioManager.play_button_click)
+	gameplay_pause_button.pressed.connect(AudioManager.play_button_click)
 	pause_overlay.connect("continue_requested", Callable(self, "close_pause_menu"))
 	pause_overlay.connect("restart_requested", Callable(self, "restart_game"))
 	pause_overlay.connect("map_requested", Callable(self, "go_to_map"))
@@ -177,6 +188,8 @@ func open_pause_menu() -> void:
 	if phase_completed:
 		return
 	pause_overlay.call("show_pause")
+	AudioManager.stop_engine_loop()
+	AudioManager.play_popup_open()
 	get_tree().paused = true
 
 
@@ -185,20 +198,36 @@ func close_pause_menu() -> void:
 		return
 	get_tree().paused = false
 	pause_overlay.call("hide_pause")
+	AudioManager.play_popup_close()
+	AudioManager.start_engine_loop()
+	AudioManager.start_season_music(world_key)
 
 
 func open_end_menu() -> void:
-	result_overlay.call("show_result", end_reason, final_stars, elapsed_time, lives, three_star_limit + 2.0 * STAR_TIME_INTERVAL)
+	AudioManager.stop_engine_loop()
+	AudioManager.start_menu_music()
+	result_overlay.call("show_result", end_reason, elapsed_time, lives, three_star_limit + 2.0 * STAR_TIME_INTERVAL)
+	AudioManager.play_popup_open()
+	if not end_audio_played:
+		end_audio_played = true
+		if end_reason == "victory" and final_stars > 0:
+			result_overlay.call("play_victory_sequence", final_stars)
+		else:
+			AudioManager.play_phase_failed()
 	get_tree().paused = true
 
 
 func restart_game() -> void:
 	get_tree().paused = false
+	AudioManager.play_popup_close()
+	AudioManager.stop_engine_loop()
 	get_tree().reload_current_scene()
 
 
 func go_to_map() -> void:
 	get_tree().paused = false
+	AudioManager.play_popup_close()
+	AudioManager.stop_engine_loop()
 	get_tree().change_scene_to_file("res://scenes/ui/map_menu.tscn")
 
 
@@ -267,7 +296,7 @@ func update_timer_ui() -> void:
 
 func format_time(seconds_value: float) -> String:
 	var total_seconds: int = maxi(0, floori(seconds_value))
-	var minutes: int = int(total_seconds / 60)
+	var minutes: int = floori(total_seconds / 60.0)
 	var seconds: int = total_seconds % 60
 	return "%02d:%02d" % [minutes, seconds]
 
@@ -300,6 +329,7 @@ func set_heart_state(heart: TextureRect, is_full: bool) -> void:
 
 
 func animate_lost_heart(heart: TextureRect) -> void:
+	AudioManager.play_lost_heart()
 	heart.pivot_offset = heart.size / 2.0
 	heart.scale = Vector2.ONE
 	var tween: Tween = create_tween()
@@ -349,7 +379,7 @@ func get_valid_options() -> Array[int]:
 	if operation_key == "multiply":
 		if current_value <= 0 or goal_value % current_value != 0:
 			return valid
-		var remainder: int = int(goal_value / current_value)
+		var remainder: int = int(float(goal_value) / current_value)
 		for number in range(2, 10):
 			if remainder % number == 0:
 				valid.append(number)
@@ -499,7 +529,7 @@ func apply_operation(value: int) -> int:
 	if operation_key == "divide":
 		if value < 2 or current_value % value != 0:
 			return 0
-		return int(current_value / value)
+		return int(float(current_value) / value)
 	return current_value + value
 
 
@@ -525,16 +555,19 @@ func resolve_selected_balloon(selected_balloon: Node2D) -> bool:
 
 	if is_bad_result(new_value):
 		await pop_balloon(selected_balloon)
+		AudioManager.play_wrong_answer()
 		handle_wrong_operation()
 		return game_mode != 1
 
 	if new_value == goal_value:
 		advance_to_next_goal()
+		AudioManager.play_correct_answer()
 		await pop_balloon(selected_balloon)
 		return game_mode != 1 and not phase_completed
 
 	current_value = new_value
 	animate_current_value(current_value)
+	AudioManager.play_correct_answer()
 	await pop_balloon(selected_balloon)
 	return false
 
@@ -666,6 +699,7 @@ func calculate_stars() -> int:
 
 
 func pop_balloon(balloon: Node2D) -> void:
+	AudioManager.play_balloon_pop()
 	var operation_text: String = ""
 	if balloon.has_node("OperationLabel"):
 		operation_text = str(balloon.get_node("OperationLabel").get("text"))

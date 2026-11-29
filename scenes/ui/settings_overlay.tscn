@@ -1,0 +1,287 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_overlay.gd" id="1_settings"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/pause_panel.png" id="2_panel"]
+[ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="4_font"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/settings_volume_bar_on.svg" id="6_bar_on"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/settings_volume_bar_off.svg" id="7_bar_off"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/settings_volume_bar_hover.svg" id="8_bar_hover"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/settings_volume_bar_pressed.svg" id="9_bar_pressed"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/settings_volume_sound.svg" id="10_volume_sound"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/settings_volume_mute.svg" id="11_volume_mute"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/settings_volume_icon_hover.svg" id="12_volume_icon_hover"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/settings_volume_icon_pressed.svg" id="13_volume_icon_pressed"]
+[ext_resource type="Texture2D" path="res://assets/images/main_menu/button_settings.png" id="14_title"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/settings_switch_off.svg" id="15_switch_off"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/settings_switch_off_hover.svg" id="16_switch_off_hover"]
+
+[sub_resource type="StyleBoxFlat" id="BlueButton"]
+bg_color = Color(0.02, 0.43, 0.78, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.01, 0.19, 0.5, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="BlueButtonHover"]
+bg_color = Color(0.04, 0.55, 0.92, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.01, 0.19, 0.5, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="BlueButtonPressed"]
+bg_color = Color(0.01, 0.31, 0.65, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.01, 0.19, 0.5, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="SettingsOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+z_index = 100
+script = ExtResource("1_settings")
+
+[node name="DarkBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 0.501961)
+
+[node name="SettingsPanel" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -465.0
+offset_top = -310.0
+offset_right = 465.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SettingsContainer" type="VBoxContainer" parent="SettingsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 92.0
+offset_top = 76.0
+offset_right = -92.0
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TitleRow" type="HBoxContainer" parent="SettingsPanel/SettingsContainer"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="TitleArtwork" type="TextureRect" parent="SettingsPanel/SettingsContainer/TitleRow"]
+custom_minimum_size = Vector2(280, 96)
+layout_mode = 2
+texture = ExtResource("14_title")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MasterRow" type="HBoxContainer" parent="SettingsPanel/SettingsContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="MasterLabel" type="Label" parent="SettingsPanel/SettingsContainer/MasterRow"]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.17, 0.32, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 26
+text = "Geral"
+
+[node name="MasterMute" type="TextureButton" parent="SettingsPanel/SettingsContainer/MasterRow"]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+texture_normal = ExtResource("10_volume_sound")
+texture_hover = ExtResource("12_volume_icon_hover")
+texture_pressed = ExtResource("13_volume_icon_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+focus_mode = 0
+
+[node name="MasterBars" type="HBoxContainer" parent="SettingsPanel/SettingsContainer/MasterRow"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="MasterValue" type="Label" parent="SettingsPanel/SettingsContainer/MasterRow"]
+custom_minimum_size = Vector2(66, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.17, 0.32, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="SettingsPanel/SettingsContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="MusicLabel" type="Label" parent="SettingsPanel/SettingsContainer/MusicRow"]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.17, 0.32, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 26
+text = "Música"
+
+[node name="MusicMute" type="TextureButton" parent="SettingsPanel/SettingsContainer/MusicRow"]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+texture_normal = ExtResource("10_volume_sound")
+texture_hover = ExtResource("12_volume_icon_hover")
+texture_pressed = ExtResource("13_volume_icon_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+focus_mode = 0
+
+[node name="MusicBars" type="HBoxContainer" parent="SettingsPanel/SettingsContainer/MusicRow"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="MusicValue" type="Label" parent="SettingsPanel/SettingsContainer/MusicRow"]
+custom_minimum_size = Vector2(66, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.17, 0.32, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 22
+text = "80%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="SettingsPanel/SettingsContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SfxLabel" type="Label" parent="SettingsPanel/SettingsContainer/SfxRow"]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.17, 0.32, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 26
+text = "Efeitos"
+
+[node name="SfxMute" type="TextureButton" parent="SettingsPanel/SettingsContainer/SfxRow"]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+texture_normal = ExtResource("10_volume_sound")
+texture_hover = ExtResource("12_volume_icon_hover")
+texture_pressed = ExtResource("13_volume_icon_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+focus_mode = 0
+
+[node name="SfxBars" type="HBoxContainer" parent="SettingsPanel/SettingsContainer/SfxRow"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="SfxValue" type="Label" parent="SettingsPanel/SettingsContainer/SfxRow"]
+custom_minimum_size = Vector2(66, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.17, 0.32, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 22
+text = "80%"
+horizontal_alignment = 2
+
+[node name="FullscreenRow" type="HBoxContainer" parent="SettingsPanel/SettingsContainer"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="FullscreenLabel" type="Label" parent="SettingsPanel/SettingsContainer/FullscreenRow"]
+size_flags_horizontal = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.17, 0.32, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 26
+text = "Modo de exibição"
+
+[node name="FullscreenStatus" type="Label" parent="SettingsPanel/SettingsContainer/FullscreenRow"]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.17, 0.32, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 22
+text = "Em janela"
+horizontal_alignment = 2
+
+[node name="FullscreenToggle" type="TextureButton" parent="SettingsPanel/SettingsContainer/FullscreenRow"]
+custom_minimum_size = Vector2(112, 51)
+layout_mode = 2
+texture_normal = ExtResource("15_switch_off")
+texture_hover = ExtResource("16_switch_off_hover")
+ignore_texture_size = true
+stretch_mode = 5
+toggle_mode = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "Alternar entre janela e tela cheia"
+
+[node name="CloseButton" type="Button" parent="SettingsPanel/SettingsContainer"]
+custom_minimum_size = Vector2(260, 58)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("BlueButton")
+theme_override_styles/hover = SubResource("BlueButtonHover")
+theme_override_styles/pressed = SubResource("BlueButtonPressed")
+text = "VOLTAR"
+focus_mode = 0

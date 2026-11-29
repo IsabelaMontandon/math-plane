@@ -26,12 +26,15 @@ func hide_pause() -> void:
 
 
 func _on_continue_button_pressed() -> void:
+	AudioManager.play_button_click()
 	continue_requested.emit()
 
 
 func _on_restart_button_pressed() -> void:
+	AudioManager.play_button_click()
 	restart_requested.emit()
 
 
 func _on_map_button_pressed() -> void:
+	AudioManager.play_button_click()
 	map_requested.emit()

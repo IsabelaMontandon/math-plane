@@ -18,6 +18,7 @@ var spring_locked: bool = true
 
 
 func _ready() -> void:
+	AudioManager.start_menu_music()
 	var summer_best: int = update_island_stars(summer_island, "summer")
 	var autumn_best: int = update_island_stars(autumn_island, "autumn")
 	var winter_best: int = update_island_stars(winter_island, "winter")
@@ -97,11 +98,13 @@ func update_locks() -> void:
 
 
 func open_difficulty(season: String) -> void:
+	AudioManager.play_button_click()
 	GameConfig.set_season(season)
 	get_tree().change_scene_to_file("res://scenes/ui/difficulty.tscn")
 
 
 func _on_back_button_pressed() -> void:
+	AudioManager.play_button_click()
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 
@@ -111,17 +114,20 @@ func _on_summer_island_pressed() -> void:
 
 func _on_autumn_island_pressed() -> void:
 	if autumn_locked:
+		AudioManager.play_locked_phase()
 		return
 	open_difficulty("autumn")
 
 
 func _on_winter_island_pressed() -> void:
 	if winter_locked:
+		AudioManager.play_locked_phase()
 		return
 	open_difficulty("winter")
 
 
 func _on_spring_island_pressed() -> void:
 	if spring_locked:
+		AudioManager.play_locked_phase()
 		return
 	open_difficulty("spring")
