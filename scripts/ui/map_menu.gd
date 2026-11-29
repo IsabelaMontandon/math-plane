@@ -30,6 +30,7 @@ func _ready() -> void:
 
 	prepare_hover(summer_island)
 	prepare_hover(back_button)
+	prepare_hover($RankedButton)
 
 	if autumn_locked:
 		prepare_locked_hover(autumn_island, autumn_lock)
@@ -131,3 +132,8 @@ func _on_spring_island_pressed() -> void:
 		AudioManager.play_locked_phase()
 		return
 	open_difficulty("spring")
+
+
+func _on_ranked_button_pressed() -> void:
+	AudioManager.play_button_click()
+	get_tree().change_scene_to_file("res://scenes/ui/ranked_menu.tscn")

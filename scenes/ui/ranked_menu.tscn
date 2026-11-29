@@ -1,0 +1,237 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ranked_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/images/map_menu/background.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/images/ranked/button.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/end_panel.png" id="4_panel"]
+[ext_resource type="Texture2D" path="res://assets/images/map_menu/back_button.png" id="5_back"]
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.97, 0.81, 0.53, 1)
+border_width_bottom = 4
+border_color = Color(0.62, 0.36, 0.17, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(1, 0.89, 0.63, 1)
+border_width_bottom = 4
+border_color = Color(0.62, 0.36, 0.17, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="NameField"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(1, 0.97, 0.89, 1)
+border_width_bottom = 3
+border_color = Color(0.72, 0.47, 0.26, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+[sub_resource type="StyleBoxFlat" id="StartButton"]
+bg_color = Color(0.16, 0.57, 0.14, 1)
+border_width_bottom = 5
+border_color = Color(0.08, 0.36, 0.09, 1)
+corner_radius_top_left = 21
+corner_radius_top_right = 21
+corner_radius_bottom_left = 21
+corner_radius_bottom_right = 21
+
+[sub_resource type="StyleBoxFlat" id="StartButtonHover"]
+bg_color = Color(0.23, 0.66, 0.17, 1)
+border_width_bottom = 5
+border_color = Color(0.08, 0.36, 0.09, 1)
+corner_radius_top_left = 21
+corner_radius_top_right = 21
+corner_radius_bottom_left = 21
+corner_radius_bottom_right = 21
+
+[sub_resource type="Theme" id="RankedTheme"]
+Label/colors/font_color = Color(0.05098, 0.28627, 0.38039, 1)
+Button/colors/font_color = Color(0.27, 0.15, 0.06, 1)
+Button/colors/font_focus_color = Color(0.27, 0.15, 0.06, 1)
+Button/colors/font_hover_color = Color(0.27, 0.15, 0.06, 1)
+Button/colors/font_pressed_color = Color(0.27, 0.15, 0.06, 1)
+Button/colors/font_disabled_color = Color(0.36, 0.27, 0.2, 0.55)
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/pressed = SubResource("ButtonNormal")
+LineEdit/colors/font_color = Color(0.27, 0.15, 0.06, 1)
+LineEdit/colors/font_placeholder_color = Color(0.43, 0.32, 0.24, 1)
+LineEdit/colors/caret_color = Color(0.27, 0.15, 0.06, 1)
+LineEdit/styles/normal = SubResource("NameField")
+
+[node name="RankedMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("RankedTheme")
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Difficulty" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -585.0
+offset_right = 585.0
+offset_top = -250.0
+offset_bottom = 300.0
+alignment = 1
+theme_override_constants/separation = 25
+
+[node name="Prompt" type="Label" parent="Difficulty"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.23, 0.37, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+text = "Escolha a dificuldade"
+
+[node name="Modes" type="HBoxContainer" parent="Difficulty"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 39
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 142.0
+offset_bottom = -26.0
+
+[node name="Panel" type="Control" parent="Center"]
+custom_minimum_size = Vector2(850, 580)
+layout_mode = 2
+
+[node name="Frame" type="TextureRect" parent="Center/Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+mouse_filter = 2
+texture = ExtResource("4_panel")
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 128.0
+offset_top = 60.0
+offset_right = -128.0
+offset_bottom = -56.0
+alignment = 1
+theme_override_constants/separation = 11
+
+[node name="RankingTitle" type="Label" parent="Center/Panel/Content"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 38
+
+[node name="Summary" type="Label" parent="Center/Panel/Content"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 25
+text = "Resolva o máximo de contas em 1:30."
+
+[node name="Entry" type="VBoxContainer" parent="Center/Panel/Content"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Name" type="LineEdit" parent="Center/Panel/Content/Entry"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "Seu nome"
+max_length = 24
+theme_override_font_sizes/font_size = 24
+
+[node name="Actions" type="HBoxContainer" parent="Center/Panel/Content/Entry"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Save" type="Button" parent="Center/Panel/Content/Entry/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 48)
+theme_override_font_sizes/font_size = 22
+text = "Salvar no ranking"
+
+[node name="Skip" type="Button" parent="Center/Panel/Content/Entry/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 48)
+theme_override_font_sizes/font_size = 22
+text = "Não salvar"
+
+[node name="Error" type="Label" parent="Center/Panel/Content/Entry"]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.58, 0.19, 0.11, 1)
+theme_override_font_sizes/font_size = 20
+text = "Não foi possível salvar. Tente novamente."
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 154)
+horizontal_scroll_mode = 0
+
+[node name="Ranking" type="VBoxContainer" parent="Center/Panel/Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="Start" type="Button" parent="Center/Panel/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(280, 56)
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_focus_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.98, 0.92, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StartButton")
+theme_override_styles/hover = SubResource("StartButtonHover")
+theme_override_styles/pressed = SubResource("StartButton")
+text = "Iniciar partida"
+
+[node name="Title" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_right = 210.0
+offset_top = 20.0
+offset_bottom = 145.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Back" type="TextureButton" parent="."]
+offset_left = 100.0
+offset_top = 48.0
+offset_right = 232.0
+offset_bottom = 165.0
+mouse_default_cursor_shape = 2
+tooltip_text = "Voltar aos mapas"
+texture_normal = ExtResource("5_back")
+ignore_texture_size = true
+stretch_mode = 5

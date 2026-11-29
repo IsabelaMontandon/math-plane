@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cljmtl0x3yjcw" path="res://assets/images/map_menu/back_button.png" id="7_84ith"]
 
 [ext_resource type="Texture2D" path="res://assets/images/ui/star_full.png" id="8_star_full"]
+[ext_resource type="Texture2D" path="res://assets/images/ranked/button.png" id="9_ranked"]
 
 [node name="MapMenu" type="Control" unique_id=1808945184]
 layout_mode = 3
@@ -290,9 +291,25 @@ texture_normal = ExtResource("7_84ith")
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="RankedButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 734.0
+offset_right = 200.0
+offset_bottom = 864.0
+mouse_default_cursor_shape = 2
+tooltip_text = "Ranqueado"
+texture_normal = ExtResource("9_ranked")
+ignore_texture_size = true
+stretch_mode = 5
+
 [connection signal="pressed" from="SummerIsland" to="." method="_on_summer_island_pressed"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
 
 [connection signal="pressed" from="AutumnIsland" to="." method="_on_autumn_island_pressed"]
 [connection signal="pressed" from="WinterIsland" to="." method="_on_winter_island_pressed"]
 [connection signal="pressed" from="SpringIsland" to="." method="_on_spring_island_pressed"]
+
+[connection signal="pressed" from="RankedButton" to="." method="_on_ranked_button_pressed"]
