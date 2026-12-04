@@ -262,6 +262,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func setup_ui_alignment() -> void:
+	# Keep the inherited frame offsets when a Web export resets them.
+	for frame: Control in [
+		$UI/ProgressPanel/ProgressBackground,
+		$UI/TimerPanel/TimerBackground,
+		$UI/CurrentPanel/CurrentBackground,
+		$UI/GoalPanel/GoalBackground,
+	]:
+		frame.position = Vector2(-18.0, -8.0)
+
 	progress_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	progress_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -397,9 +406,14 @@ func get_valid_options() -> Array[int]:
 
 func create_initial_columns() -> void:
 	columns.clear()
+	var blank_columns := 0
+	match game_mode:
+		2:
+			blank_columns = 1
+		3:
+			blank_columns = 3
 	for i in range(COLUMN_POSITIONS.size()):
-		var force_blank: bool = game_mode == 3 and i < 3
-		var column: Node2D = create_balloon_column(COLUMN_POSITIONS[i], force_blank)
+		var column: Node2D = create_balloon_column(COLUMN_POSITIONS[i], i < blank_columns)
 		columns.append(column)
 
 

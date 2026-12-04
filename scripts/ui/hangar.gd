@@ -2,6 +2,7 @@ extends Control
 
 const Customization = preload("res://scripts/core/plane_customization.gd")
 const LOCK_TEXTURE = preload("res://assets/images/map_menu/lock.png")
+const SELECTION_SYMBOL_FONT = preload("res://assets/fonts/NotoSansSymbols2-Regular.ttf")
 const CARD_PATH := "res://assets/images/hangar/cards/%s/%s.png"
 const SEASONS := {
 	"padrao": "Padrão",
@@ -24,11 +25,14 @@ const REQUIREMENTS := {
 
 var selection: Dictionary
 var available_cards: Array[Dictionary] = []
+var caption_font := FontVariation.new()
 
 
 func _ready() -> void:
 	var propeller: AnimatedSprite2D = $Layout/Preview/Plane/Propeller
 	propeller.stop()
+	caption_font.base_font = ThemeDB.fallback_font
+	caption_font.fallbacks = [SELECTION_SYMBOL_FONT]
 	selection = Customization.read_selection()
 	boy.pressed.connect(_select.bind("pilot", "boy"))
 	girl.pressed.connect(_select.bind("pilot", "girl"))
@@ -53,6 +57,7 @@ func _add_card(category: String, season: String) -> void:
 
 	var caption := Label.new()
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.add_theme_font_override("font", caption_font)
 	caption.add_theme_font_size_override("font_size", 15)
 	caption.add_theme_color_override("font_color", Color("#4f3121"))
 	cell.add_child(caption)

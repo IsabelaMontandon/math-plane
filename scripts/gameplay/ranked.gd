@@ -21,6 +21,20 @@ func _ready() -> void:
 	super._ready()
 
 
+func setup_ui_alignment() -> void:
+	# Restore the inherited panels before aligning their contents on Web.
+	var panel_positions := {
+		$UI/ProgressPanel: Vector2(49, 27),
+		$UI/TimerPanel: Vector2(300, 27),
+		$UI/CurrentPanel: Vector2(1127, 27),
+		$UI/GoalPanel: Vector2(1368, 27),
+	}
+	for panel: Control in panel_positions:
+		panel.position = panel_positions[panel]
+		panel.size = Vector2(170, 110)
+	super.setup_ui_alignment()
+
+
 func load_season_config() -> void:
 	world_key = "summer"
 	_roll_round()
