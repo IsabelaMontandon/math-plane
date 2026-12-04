@@ -1,31 +1,59 @@
 # Math Plane
 
-Math Plane é um jogo educativo desenvolvido como projeto da disciplina de Desenvolvimento de Games.
+Math Plane é um jogo educativo desenvolvido como projeto da disciplina de **Desenvolvimento de Games**. A proposta é praticar as quatro operações matemáticas de forma visual e interativa. O jogador controla um avião e escolhe um caminho entre os balões para atingir a meta de cada desafio.
 
-A proposta do jogo é praticar as quatro operações matemáticas de forma visual e interativa. O jogador controla um avião e precisa escolher o caminho correto entre diferentes balões para alcançar a meta apresentada em cada desafio.
+Este repositório reúne o projeto completo do Godot, com os scripts, as cenas e os recursos usados no desenvolvimento, além da versão exportada para jogar no navegador.
 
-O jogo será desenvolvido utilizando **Godot Engine**.
+## Como rodar o jogo
+
+### Pelo navegador
+
+Abra [Jogar Math Plane no GitHub Pages](https://isabelamontandon.github.io/math-plane/web/) e clique em **Jogar**. Você pode jogar direto pelo link, sem instalar o Godot.
+
+### Pelo Godot
+
+O projeto foi desenvolvido com o **Godot Engine 4.7.2 Stable**.
+
+1. No GitHub, clique em **Code → Download ZIP** e extraia o arquivo.
+2. Abra o **Godot 4.7.2 Stable**. No Gerenciador de Projetos, clique em **Importar** e selecione o arquivo `project.godot` na pasta extraída.
+3. Abra o projeto e pressione **F5** para iniciar o jogo pelo menu principal.
 
 ## Sobre o jogo
 
-O Math Plane é dividido em quatro ilhas, cada uma relacionada a uma estação do ano e a uma operação matemática:
+Cada ilha corresponde a uma estação do ano e a uma operação matemática.
 
-- Verão — Soma
-- Outono — Multiplicação
-- Inverno — Subtração
-- Primavera — Divisão
+| Ilha | Operação |
+| --- | --- |
+| Verão | Soma |
+| Outono | Multiplicação |
+| Inverno | Subtração |
+| Primavera | Divisão |
 
-Cada ilha possui três níveis de dificuldade:
+Use **↑** e **↓** para mover o avião entre as quatro linhas de balões. Os balões com operações alteram o valor **Atual**. Os balões vazios mantêm esse valor. O objetivo é fazer o valor **Atual** chegar à **Meta**.
 
-- **Explorador** — balões parados, permitindo que o jogador escolha o caminho com calma.
-- **Piloto** — balões em movimento com velocidade moderada.
-- **Comandante** — balões em movimento mais rápido, aumentando o nível de desafio.
+| Dificuldade | Como funciona |
+| --- | --- |
+| **Explorador** | Os balões ficam parados. Use **→** para avançar quando escolher uma linha. |
+| **Piloto** | Os balões se movem em velocidade moderada. A primeira coluna de balões começa vazia. |
+| **Comandante** | Os balões se movem mais rápido. |
 
-Durante as fases, o jogador controla o avião entre quatro linhas de balões. Alguns balões possuem operações matemáticas e outros funcionam como caminhos neutros.
+Nas ilhas, o desempenho nas fases rende estrelas. No **Hangar**, você pode equipar as peças do avião e os visuais dos pilotos que já desbloqueou.
 
-O objetivo é realizar as operações corretas até alcançar a meta apresentada na tela.
+No **Ranqueado**, as quatro operações se alternam e você tem **1 minuto e 30 segundos** para resolver o máximo de contas. O modo funciona sem vidas e tem um **ranking local por dificuldade**. Ao final da partida, você pode informar um nome para salvar a pontuação ou sair sem registrá-la.
 
-Além das quatro ilhas principais, o jogo também contará com um **modo ranqueado**, no qual as quatro operações matemáticas serão misturadas. O jogador terá **1 minuto e 30 segundos** para resolver o maior número possível de contas e sua pontuação será registrada em um ranking.
+## Organização do repositório
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `project.godot` | Arquivo que identifica o projeto e guarda as configurações do Godot. |
+| `export_presets.cfg` | Configuração da exportação para Web. |
+| `assets/` | Imagens, fontes, músicas e efeitos sonoros. |
+| `scenes/ui/` | Telas do jogo, como o menu, o mapa, o Hangar e o Ranqueado. |
+| `scenes/gameplay/` | Cenas das partidas, do avião e dos balões. |
+| `scripts/ui/` | Lógica das telas e dos menus. |
+| `scripts/gameplay/` | Regras das partidas, movimentação e operações dos balões. |
+| `scripts/core/` | Configurações, áudio, progresso, personalização e ranking local. |
+| `web/` | Arquivos gerados na exportação do Godot e publicados pelo GitHub Pages. A entrada do jogo é `web/index.html`. |
 
 ## Integrantes
 
